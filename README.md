@@ -1,5 +1,5 @@
 # Kidney Disease Detection using Deep Learning
-
+Live link - https://kidney-disease-detection-api-production-bcbb.up.railway.app/
 A no-database AI medical demo for kidney CT image classification. The app uses a FastAPI backend, a PyTorch ResNet34 model, Grad-CAM explainability, and a vanilla HTML/CSS/JavaScript frontend.
 
 ## Features
