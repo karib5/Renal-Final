@@ -58,23 +58,31 @@
           </form>
 
           <form id="uploadForm" class="upload-form hidden">
-            <div class="sample-hint">
-              Need a CT image for testing?
-              <a href="#samples" class="nav-link inline-link" data-section="samples">Download demo images</a>
-            </div>
-            <div class="drop-zone" id="dropZone">
-              <input id="fileInput" type="file" accept="image/jpeg,image/png" hidden />
-              <div class="drop-icon">⇪</div>
-              <h2>Drag & drop kidney CT scan</h2>
-              <p>JPG, JPEG, or PNG up to 10MB</p>
-              <button class="button secondary" id="browseButton" type="button">Browse Image</button>
-            </div>
-            <div class="preview-wrap hidden" id="previewWrap">
-              <img id="previewImage" alt="Uploaded CT preview" />
-              <button class="button ghost" id="removeImageButton" type="button">Remove</button>
-            </div>
-            <button class="button primary analyze-button" id="analyzeButton" type="submit">Analyze</button>
-          </form>
+  <div class="sample-hint">
+    Need a CT image for testing?
+    <a href="#samples" class="nav-link inline-link" data-section="samples">Download demo images</a>
+  </div>
+
+  <div class="drop-zone" id="dropZone">
+    <input id="fileInput" type="file" accept="image/jpeg,image/png" hidden />
+    <div class="drop-icon">⇪</div>
+    <h2>Drag & drop kidney CT scan</h2>
+    <p>JPG, JPEG, or PNG up to 10MB</p>
+    <button class="button secondary" id="browseButton" type="button">Browse Image</button>
+  </div>
+
+  <div class="preview-wrap hidden" id="previewWrap">
+    <img id="previewImage" alt="Uploaded CT preview" />
+    <button class="button ghost" id="removeImageButton" type="button">Remove</button>
+  </div>
+
+  <div class="analysis-warning">
+    <strong>Please wait after clicking Analyze.</strong>
+    This system runs a PyTorch ResNet34 model and generates a Grad-CAM heatmap, which may take 30-90 seconds on a small cloud CPU. Do not refresh or click repeatedly while analysis is running.
+  </div>
+
+  <button class="button primary analyze-button" id="analyzeButton" type="submit">Analyze</button>
+</form>
 
           <div id="loadingState" class="loading-state hidden">
             <div class="spinner"></div>
